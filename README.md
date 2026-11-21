@@ -49,7 +49,7 @@ At the project root folder, **touch (create) a ".env" file**. Set something like
 
     export SECRET_KEY="super_secret_key"
     export DEBUG=0
-    export DJANGO_ALLOWED_HOSTS="192.168.1.2,localhost,127.0.0.1""
+    export DJANGO_ALLOWED_HOSTS="192.168.1.2,localhost,127.0.0.1"
     export ADMIN_PASSWORD="super_p@ssword"
     export DEFAULT_USER_PASSWORD="super_p@ssword"
     export CORS_ALLOWED_ORIGINS="https://dummy-imdb-movies-frontend.dev:4443,https://localhost:4443,https://localhost:443"
@@ -63,17 +63,19 @@ At the project root folder, **touch (create) a ".env" file**. Set something like
     export POSTGRES_DB="movies_db"
     export POSTGRES_PORT="5432"
     export POSTGRES_HOST="db"
+    export IS_TESTING=False
 
-We will simulate locally the https usage so we create a self signed certificate for Nginx:
+We will simulate locally the https usage so we create a self signed certificate for Nginx (with a dummy CA):
 
-    openssl req -x509 -nodes -days 3650 -newkey rsa:2049 -out certs/dummy-django-restframework.pem -keyout certs/dummy-django-restframework.key -subj "/CN=dummy-django-restframework.dev"
+    # dnf install mkcert nss-tools
 
-Optional: update your DNS entries, add self signed cert to your ca-trust.
+    $ mkcert -cert-file ./certs/dummy-django-restframework.crt -key-file ./certs/dummy-django-restframework.key dummy-django-restframework.dev
 
 Notice the CORS settings. **We are waiting for this hypothetic client**:
 
     CORS_ALLOWED_ORIGINS = [
-        "https://dummy_imdb_movies_frontend.dev:4443",
+        "https://dummy-imdb-movies.dev:4443",
+        "https://dummy-django-restframework.dev",
         "https://localhost:4443",
         "https://localhost:443"
     ]

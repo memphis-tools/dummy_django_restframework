@@ -18,6 +18,7 @@ if not IS_TESTING:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS").split(",")
+    CORS_ALLOW_CREDENTIALS = True
 
 # Application definition
 INSTALLED_APPS = [
